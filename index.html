@@ -45,11 +45,11 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 label{display:block;color:var(--mut);font-size:13px}label.r{color:var(--fg);font-size:15px;display:flex;padding:12px 0;border-bottom:1px solid var(--gb);border-radius:0;margin:0}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent}.sw.on{border-color:var(--fg)}
 .cur b{color:var(--acc)}
-#nav{position:fixed;left:14px;right:14px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;border-radius:26px;background:var(--g);border:1px solid var(--gb);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);z-index:5}
+#nav{position:fixed;left:14px;right:14px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;border-radius:26px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--gb);-webkit-backdrop-filter:blur(36px) saturate(1.8);backdrop-filter:blur(36px) saturate(1.8);z-index:5}
 #nav button{flex:1;background:none;border:0;padding:9px 0 7px;color:var(--mut);font-size:11px;font-weight:600}#nav .on{color:var(--acc)}
 #nav svg{width:24px;height:24px;display:block;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mini{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5}
-.mi{display:flex;align-items:center;gap:10px;background:var(--g);border:1px solid var(--gb);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-radius:18px;padding:7px 10px;touch-action:pan-y}
+.mi{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--gb);-webkit-backdrop-filter:blur(36px) saturate(1.8);backdrop-filter:blur(36px) saturate(1.8);border-radius:18px;padding:7px 10px;touch-action:pan-y}
 #mp{display:block;height:2px;background:var(--acc);width:0;margin:-3px 18px 0;position:relative;border-radius:2px}
 #np,#modal{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 22px calc(env(safe-area-inset-bottom,0px) + 24px);text-align:center}
 #modal{z-index:10;text-align:left}#modal .a.big{margin:12px auto}
@@ -58,6 +58,8 @@ label{display:block;color:var(--mut);font-size:13px}label.r{color:var(--fg);font
 .nbg{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.4);opacity:.55;z-index:-1}
 .cur .g1 b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:linear-gradient(var(--acc),var(--acc)) 0 100%/2px 60% no-repeat,linear-gradient(var(--acc),var(--acc)) 4px 100%/2px 100% no-repeat,linear-gradient(var(--acc),var(--acc)) 8px 100%/2px 40% no-repeat;animation:eq .9s infinite alternate}@keyframes eq{50%{transform:scaleY(.5)}}
 .card{background:var(--g);border:1px solid var(--gb);border-radius:18px;padding:14px;margin:8px 0}.bimg{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px}.bx{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0}a{color:var(--acc)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(190px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none;z-index:4}
+.ic svg,.play svg{width:1.15em;height:1.15em;fill:currentColor;display:block;margin:auto}svg.s{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .empty{text-align:center;padding:48px 12px}.empty .big2{font-size:56px;opacity:.6}
 [hidden]{display:none!important}
 </style>
@@ -84,6 +86,7 @@ const E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 let S={theme:'auto',acc:'#1ed760',shrink:true,kbps:96,speed:1,sleep:0,shuf:true,rep:'all',cov:true,ask:true,sort:'new',auto:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('tn')||'{}'))}catch(e){}
 const sv=()=>{try{localStorage.setItem('tn',JSON.stringify(S))}catch(e){}};
+const VER='2026-12-09 b9';
 const D={P:[],T:[],tab:'lib',sub:'songs',v:null,q:'',sqv:'',cur:null,ord:[],pos:-1,ctx:[],res:null,it:null,nid:1,url:null,errs:0};
 try{D.P=JSON.parse(localStorage.getItem('tnp')||'[]')}catch(e){}
 const spl=()=>{try{localStorage.setItem('tnp',JSON.stringify(D.P))}catch(e){}};
@@ -191,7 +194,7 @@ function vSet(){return `<h1>Settings</h1><h3>PLAYBACK</h3>`+
  chk('cov','Get cover art from archive.org')+
  `<h3>LIBRARY</h3>`+chk('ask','Confirm before deleting')+chk('auto','Auto-fix new songs (names and covers)')+'<div class="chips"><button class="chip" data-a="fix">Auto-fix all songs</button><button class="chip" data-a="fixre">Redo every song</button></div>'+
  `<div class="r"><span class="g1">Storage<br><small id="su">…</small></span></div><div class="r"><span class="g1">Permanent storage<br><small id="sp">…</small></span><button class="chip" data-a="persist">Request</button></div><button class="chip" data-a="clear">Remove all songs</button>`+
- `<h3>BACKUP</h3><div class="r"><span class="g1">Export or import your whole library (songs, covers, playlists) as one file.</span></div><div class="chips"><button class="chip" data-a="xport">Export library</button><button class="chip" data-a="mport">Import library</button></div><h3>OFFLINE</h3><div class="r"><span class="g1">Loads with no internet<br><small id="of">…</small></span></div><h3>INSTALL</h3><p class="mut">On iPhone: open this page in Safari, tap Share, then Add to Home Screen. Always open it from the Home Screen icon so stored songs are not cleared.</p>`}
+ `<h3>BACKUP</h3><div class="r"><span class="g1">Export or import your whole library (songs, covers, playlists) as one file.</span></div><div class="chips"><button class="chip" data-a="xport">Export library</button><button class="chip" data-a="mport">Import library</button></div><h3>OFFLINE</h3><div class="r"><span class="g1">Loads with no internet<br><small id="of">…</small></span></div><h3>UPDATES</h3><div class="r"><span class="g1">Version ${VER}<br><small>Loads the newest app files. Your songs are not touched.</small></span><button class="chip" data-a="upd">Update now</button></div><h3>INSTALL</h3><p class="mut">On iPhone: open this page in Safari, tap Share, then Add to Home Screen. Always open it from the Home Screen icon so stored songs are not cleared.</p>`}
 async function est(){try{const e=await navigator.storage.estimate();$('#su').textContent=fmt(D.T.reduce((a,t)=>a+t.size,0))+' of songs. '+fmt(e.usage||0)+' used of '+fmt(e.quota||0)+' available.';
  $('#sp').textContent=(await navigator.storage.persisted())?'Granted. The browser will not clear your songs automatically.':'Not granted yet. Install to the Home Screen, then tap Request.'}catch(e){}}
 async function off(){let m='Not ready. Open the app online from the Home Screen icon, wait 10 seconds, then close it and open it again.';
@@ -233,13 +236,15 @@ function next(auto){
  if(D.pos+1>=D.ord.length){if(auto&&S.rep=='off'){au.pause();return}more()}
  D.pos++;play(D.ord[D.pos],1)}
 function prev(){if(au.currentTime>3||D.pos<=0){au.currentTime=0;return}D.pos--;play(D.ord[D.pos])}
-const pi=()=>au.paused?'&#9654;':'&#10074;&#10074;';
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M6 5v14l9-7zM17 5h2v14h-2z"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M18 5v14l-9-7zM5 5h2v14H5z"/></svg>',
+shuf:'<svg class="s" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',rep:'<svg class="s" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>',rep1:'<svg class="s" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3M11 10h1v4"/></svg>'};
+const pi=()=>au.paused?IC.play:IC.pause;
 function mini(){const t=byId(D.cur),m=$('#mini');
- m.innerHTML=t?`<div class="mi" data-a="np">${art(t)}<div class="g1"><b>${E(t.title)}</b><small>${E(t.artist)}</small></div><button class="ic" data-a="pp" aria-label="Play or pause">${pi()}</button><button class="ic" data-a="nx" aria-label="Next">&#9197;</button></div><i id="mp"></i>`:''}
+ m.innerHTML=t?`<div class="mi" data-a="np">${art(t)}<div class="g1"><b>${E(t.title)}</b><small>${E(t.artist)}</small></div><button class="ic" data-a="pp" aria-label="Play or pause">${pi()}</button><button class="ic" data-a="nx" aria-label="Next">${IC.next}</button></div><i id="mp"></i>`:''}
 function npv(){const n=$('#np'),t=byId(D.cur);if(n.hidden)return;if(!t){n.hidden=true;return}n.style.background=`linear-gradient(hsl(${hue(t.album||t.title)} 55% 50% / .5),transparent 70%),var(--bg)`;
  n.innerHTML=(curl(t)?`<div class="nbg" style="background-image:url(${curl(t)})"></div>`:'')+`<button class="chip" data-a="npc">&#8964; Close</button>${art(t,'big')}<h2>${E(t.title)}</h2><p class="mut">${E(t.artist)} · ${E(t.album)}</p>
 <input type="range" id="ns" min="0" max="${au.duration||100}" step="any" value="${au.currentTime||0}" aria-label="Seek"><div class="r sp"><small id="nc">${tf(au.currentTime)}</small><small id="nd">${tf(au.duration)}</small></div>
-<div class="ctl"><button class="ic${S.shuf?' hot':''}" data-a="shufT" aria-label="Shuffle">&#128256;</button><button class="ic" data-a="pv" aria-label="Previous">&#9198;</button><button class="play" data-a="pp" aria-label="Play or pause">${pi()}</button><button class="ic" data-a="nx" aria-label="Next">&#9197;</button><button class="ic${S.rep!='off'?' hot':''}" data-a="rep" aria-label="Repeat">${S.rep=='one'?'&#128258;':'&#128257;'}</button></div>
+<div class="ctl"><button class="ic${S.shuf?' hot':''}" data-a="shufT" aria-label="Shuffle">${IC.shuf}</button><button class="ic" data-a="pv" aria-label="Previous">${IC.prev}</button><button class="play" data-a="pp" aria-label="Play or pause">${pi()}</button><button class="ic" data-a="nx" aria-label="Next">${IC.next}</button><button class="ic${S.rep!='off'?' hot':''}" data-a="rep" aria-label="Repeat">${S.rep=='one'?IC.rep1:IC.rep}</button></div>
 <div class="ctl"><button class="chip" data-a="sk" data-v="-15">&#8634; 15s</button><button class="chip" data-a="sk" data-v="15">15s &#8635;</button></div><div class="ctl"><button class="chip" data-a="fav" data-id="${t.id}">${t.fav?'&#9829; Liked':'&#9825; Like'}</button><button class="chip" data-a="edit" data-id="${t.id}">Edit</button></div>`}
 function ui(){try{preload()}catch(e){}mini();npv();document.querySelectorAll('.r[data-a=play]').forEach(e=>e.classList.toggle('cur',e.dataset.id==D.cur))}
 [A1,A2].forEach(el=>{const me=f=>()=>{if(el===au)f()};
@@ -440,6 +445,7 @@ document.addEventListener('click',e=>{if(Date.now()-(D.sw||0)<350)return;const b
  else if(a=='fix')fixAll();
  else if(a=='fixre'){D.T.forEach(t=>t.fx=0);fixAll(true)}
  else if(a=='fix1'){const t=ed.t;$('#modal').hidden=true;ed=null;toast('Looking it up…');fixOne(t,true).then(h=>{ui();draw();toast((h?'Updated. ':'No match found. ')+(D.log||''))}).catch(e=>toast('Lookup failed. '+(e&&e.log?e.log.join(' · '):'Check your connection.')))}
+ else if(a=='upd'){toast('Updating…');Promise.all([caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))),navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(g=>Promise.all(g.map(x=>x.unregister()))):0]).catch(()=>{}).then(()=>location.reload())}
  else if(a=='newpl'){const n=prompt('Playlist name');if(n&&n.trim()){D.P.push({id:Date.now(),name:n.trim(),ids:[]});spl();draw()}}
  else if(a=='pl'){D.v={k:'pl',v:id};D.q='';draw();$('#main').scrollTop=0}
  else if(a=='plren'){const p=D.P.find(p=>p.id==D.v.v),n=prompt('Rename playlist',p.name);if(n&&n.trim()){p.name=n.trim();spl();draw()}}
@@ -487,7 +493,7 @@ $('#np').addEventListener('touchend',e=>{if(ty!=null&&e.changedTouches[0].client
  try{D.T=(await db('readonly',s=>s.getAll()))||[];D.T.sort((a,b)=>a.id-b.id);D.nid=D.T.reduce((m,t)=>Math.max(m,t.id),0)+1}
  catch(e){toast('Storage is blocked in this browser. Songs will not be kept.')}
  persistReq();au.defaultPlaybackRate=+S.speed;draw();
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})();
 </script>
 </body>
 </html>
